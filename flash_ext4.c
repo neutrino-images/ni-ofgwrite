@@ -9,6 +9,8 @@
 #include <sys/stat.h>
 #include <fcntl.h>
 
+static int ni_copy_file(char *from, char *to);
+
 int flash_ext4_kernel(char* device, char* filename, off_t kernel_file_size, int quiet, int no_write)
 {
 	char buffer[512];
@@ -177,7 +179,7 @@ int flash_unpack_rootfs(char* filename, int quiet, int no_write)
 }
 
 #define BUF_SIZE 1024
-ni_copy_file(char *from, char *to)
+static int ni_copy_file(char *from, char *to)
 {
 	int inputFd, outputFd, openFlags;
 	mode_t filePerms;

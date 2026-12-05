@@ -45,9 +45,7 @@
 #include <syslog.h>
 #include <linux/reboot.h>
 
-typedef int bool;
-#define true 1
-#define false 0
+#include <stdbool.h>
 
 #define EXIT_FAILURE 1
 #define EXIT_SUCCESS 0
