@@ -15,7 +15,8 @@ echo "Unpacking $2 to $workdir"
 if [ "${2##*.}" == "tgz" ]; then
 	tar zxvf "$2"
 elif [ "${2##*.}" == "zip" ]; then
-	unzip -oj "$2" -x *disk.img*
+	# without the image of the whole flash: disk.img (hd5x, hd6x), emmc.img (Edision)
+	unzip -oj "$2" -x "*disk.img*" "*emmc.img*"
 else
 	exit 1
 fi
